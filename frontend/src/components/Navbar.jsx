@@ -10,11 +10,6 @@ const Navbar = () => {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    if (token) {
-      fetchUserProfile();
-    }
-  }, [token]);
-
   const fetchUserProfile = async () => {
     try {
       const response = await axios.get(`${API_URL}/api/profile/me`, {
@@ -22,11 +17,17 @@ const Navbar = () => {
           Authorization: `Bearer ${token}`,
         },
       });
+
       setUser(response.data);
     } catch (error) {
       console.error('Error fetching profile:', error);
     }
   };
+
+  if (token) {
+    fetchUserProfile();
+  }
+}, [token]);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
