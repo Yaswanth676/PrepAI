@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import API_URL from '../api';
 
 const QuizPage = () => {
   const [formData, setFormData] = useState({
@@ -59,7 +60,7 @@ const QuizPage = () => {
       
       // Create quiz session
       const response = await axios.post(
-        'http://localhost:5001/api/quiz',
+        `${API_URL}/api/quiz`,
         payload,
         {
           headers: {

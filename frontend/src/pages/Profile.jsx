@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import API_URL from '../api';
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -34,7 +35,7 @@ const Profile = () => {
 
   const fetchProfile = useCallback(async () => {
     try {
-      const response = await axios.get('http://localhost:5001/api/profile/me', {
+      const response = await axios.get(`${API_URL}/api/profile/me`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -61,7 +62,7 @@ const Profile = () => {
 
   const fetchSessions = useCallback(async () => {
     try {
-      const response = await axios.get('http://localhost:5001/api/sessions', {
+      const response = await axios.get(`${API_URL}/api/sessions`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -110,7 +111,7 @@ const Profile = () => {
 
     try {
       const response = await axios.put(
-        'http://localhost:5001/api/profile/update',
+        `${API_URL}/api/profile/update`,
         formData,
         {
           headers: {
@@ -140,7 +141,7 @@ const Profile = () => {
   const handleUpdateSession = async (sessionId) => {
     try {
       await axios.put(
-        `http://localhost:5001/api/sessions/${sessionId}`,
+        `${API_URL}/api/sessions/${sessionId}`,
         sessionFormData,
         {
           headers: {
@@ -160,7 +161,7 @@ const Profile = () => {
   const handleDeleteSession = async (sessionId) => {
     if (window.confirm('Are you sure you want to delete this session?')) {
       try {
-        await axios.delete(`http://localhost:5001/api/sessions/${sessionId}`, {
+        await axios.delete(`${API_URL}/api/sessions/${sessionId}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

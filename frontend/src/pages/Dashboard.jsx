@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import SessionCard from '../components/SessionCard';
 import QuizCard from '../components/QuizCard';
+import API_URL from '../api';
 
 const Dashboard = () => {
   const [sessions, setSessions] = useState([]);
@@ -20,7 +21,7 @@ const Dashboard = () => {
       // Fetch interview sessions
       let sessionsData = [];
       try {
-        const sessionsResponse = await axios.get('http://localhost:5001/api/sessions', {
+        const sessionsResponse = await axios.get(`${API_URL}/api/sessions`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -33,7 +34,7 @@ const Dashboard = () => {
       // Fetch quiz sessions
       let quizzesData = [];
       try {
-        const quizzesResponse = await axios.get('http://localhost:5001/api/quiz', {
+        const quizzesResponse = await axios.get(`${API_URL}/api/quiz`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import API_URL from '../api';
 
 const QuizTaking = () => {
   const { quizId } = useParams();
@@ -18,7 +19,7 @@ const QuizTaking = () => {
 
   const fetchQuizSession = useCallback(async () => {
     try {
-      const response = await axios.get(`http://localhost:5001/api/quiz/${quizId}`, {
+      const response = await axios.get(`${API_URL}/api/quiz/${quizId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -42,7 +43,7 @@ const QuizTaking = () => {
     setError('');
     try {
       const response = await axios.post(
-        `http://localhost:5001/api/quiz/${quizId}/generate`,
+        `${API_URL}/api/quiz/${quizId}/generate`,
         {},
         {
           headers: {
@@ -83,7 +84,7 @@ const QuizTaking = () => {
   const handleSubmitQuiz = async () => {
     try {
       const response = await axios.post(
-        `http://localhost:5001/api/quiz/${quizId}/submit`,
+        `${API_URL}/api/quiz/${quizId}/submit`,
         { answers },
         {
           headers: {

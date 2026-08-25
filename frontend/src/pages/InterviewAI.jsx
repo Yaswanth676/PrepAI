@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import QuestionAccordion from '../components/QuestionAccordion';
+import API_URL from '../api';
 
 const InterviewAI = () => {
   const { sessionId } = useParams();
@@ -131,7 +132,7 @@ const InterviewAI = () => {
 
   const fetchSession = useCallback(async () => {
     try {
-      const response = await axios.get('http://localhost:5001/api/sessions', {
+      const response = await axios.get(`${API_URL}/api/sessions`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -162,7 +163,7 @@ const InterviewAI = () => {
     setLoading(true);
     try {
       const response = await axios.post(
-        'http://localhost:5001/api/sessions/ai',
+        `${API_URL}/api/sessions/ai`,
         {
           role: session.role,
           experience: session.experience,

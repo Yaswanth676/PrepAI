@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import API_URL from '../api';
 
 const SessionPage = () => {
   const [formData, setFormData] = useState({
@@ -28,7 +29,7 @@ const SessionPage = () => {
 
     try {
       await axios.post(
-        'http://localhost:5001/api/sessions',
+        `${API_URL}/api/sessions`,
         formData,
         {
           headers: {

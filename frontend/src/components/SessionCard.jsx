@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import API_URL from '../api';
 
 const SessionCard = ({ session, onDelete }) => {
   const navigate = useNavigate();
@@ -9,7 +10,7 @@ const SessionCard = ({ session, onDelete }) => {
   const handleDelete = async () => {
     if (window.confirm('Are you sure you want to delete this session?')) {
       try {
-        await axios.delete(`http://localhost:5001/api/sessions/${session._id}`, {
+        await axios.delete(`${API_URL}/api/sessions/${session._id}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
